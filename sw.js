@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ekte-musikk-v3';
+const CACHE_NAME = 'ekte-musikk-v4';
 const ASSETS = [
   './',
   './index.html',
