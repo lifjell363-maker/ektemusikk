@@ -1,17 +1,31 @@
 {
   "name": "Ekte Musikk",
   "short_name": "Ekte Musikk",
+  "description": "Samlet musikkstatistikk fra Apple Music, Spotify og YouTube",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0c0e",
-  "theme_color": "#0b0c0e",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2314161a'/%3E%3Ccircle cx='256' cy='256' r='148' fill='none' stroke='%23d4d8e2' stroke-width='20'/%3E%3Ccircle cx='256' cy='256' r='44' fill='%23d4d8e2'/%3E%3C/svg%3E",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

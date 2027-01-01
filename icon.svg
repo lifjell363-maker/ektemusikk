@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#191c23"/>
+      <stop offset="100%" stop-color="#0a0b0e"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dce2f0" stop-opacity="0.10"/>
+      <stop offset="48%" stop-color="#dce2f0" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dce2f0" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="194" fill="#15181e" stroke="#4a5262" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="192" fill="url(#sheen)"/>
+  <circle cx="256" cy="256" r="175" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="157" fill="none" stroke="#d4dce9" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="139" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="121" fill="none" stroke="#d4dce9" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="103" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="77" fill="#0e1014" stroke="#383e4c" stroke-width="2"/>
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M 264.1 198.2 A 58.4 58.4 0 0 1 310.1 278.4" stroke="#cc5d69"/>
+    <path d="M 302.5 291.2 A 58.4 58.4 0 0 1 209.5 291.2" stroke="#52a26d"/>
+    <path d="M 201.9 278.4 A 58.4 58.4 0 0 1 247.9 198.2" stroke="#cb804a"/>
+  </g>
+  <circle cx="256" cy="256" r="28.7" fill="#e2e6ee"/>
+  <circle cx="256" cy="256" r="12.3" fill="#0b0c0f"/>
+</svg>

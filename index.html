@@ -3,109 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="theme-color" content="#0a0b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ekte Musikk" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>Ekte Musikk</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #0b0c0e;
-      --surface: #131519;
-      --surface-2: #1a1d23;
-      --surface-3: #22262e;
-      --border: #252932;
-      --border-strong: #343946;
-      --text: #eceef2;
-      --text-2: #949ba8;
-      --text-3: #5e6573;
-      --accent: #d8dce6;
-      --accent-ink: #0b0c0e;
-      --apple: #c95b67;
-      --spotify: #4f9d69;
-      --youtube: #c77d48;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --nav-h: 64px;
+      --bg: #0a0b0e;
+      --bg-glow: #14171f;
+      --surface: #12141a;
+      --surface-2: #181b22;
+      --surface-3: #20242e;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --text: #eef0f4;
+      --text-2: #9098a7;
+      --text-3: #5d6473;
+      --accent: #e4e7ee;
+      --accent-ink: #0a0b0e;
+      --apple: #cc5d69;
+      --spotify: #52a26d;
+      --youtube: #cb804a;
+      --radius: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --nav-h: 66px;
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+      overscroll-behavior-y: none;
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      min-height: 100dvh;
+      background:
+        radial-gradient(900px 420px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+        var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .num { font-variant-numeric: tabular-nums; }
-    button, input, select {
-      font: inherit;
-      color: inherit;
-    }
+    button, input, select { font: inherit; color: inherit; }
+    button { -webkit-touch-callout: none; user-select: none; }
 
-    /* Layout */
+    /* Shell */
     .shell {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 18px calc(var(--nav-h) + var(--safe-bottom) + 28px);
+      padding: calc(18px + var(--safe-top)) 20px calc(var(--nav-h) + var(--safe-bottom) + 34px);
     }
 
+    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       padding-bottom: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
+
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
       display: grid;
       place-items: center;
+      background: #0d0e12;
+    }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
+
+    .brand-copy { min-width: 0; }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .brand h1 {
       margin: 0;
       font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text-3);
+      display: inline-block;
+    }
+    .live-dot.ok { background: var(--spotify); box-shadow: 0 0 8px rgba(82, 162, 109, 0.45); }
+
     .demo-pill {
-      font-size: 11px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface-3);
-      border: 1px solid var(--border-strong);
-      color: var(--text-2);
+      background: rgba(203, 128, 74, 0.14);
+      border: 1px solid rgba(203, 128, 74, 0.35);
+      color: #dfa071;
       display: none;
     }
-    .demo-pill.show { display: inline-block; }
+    .demo-pill.show { display: inline-flex; align-items: center; }
 
     /* Desktop navigation */
     .desktop-nav {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      box-shadow: var(--highlight);
+      border-radius: 12px;
       padding: 4px;
     }
     .nav-btn {
@@ -113,7 +164,7 @@
       border: none;
       color: var(--text-2);
       padding: 7px 13px;
-      border-radius: 7px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 500;
@@ -122,29 +173,33 @@
       gap: 7px;
       transition: background 0.15s, color 0.15s;
     }
+    .nav-btn svg { width: 15px; height: 15px; opacity: 0.78; }
     .nav-btn:hover { color: var(--text); }
     .nav-btn.active {
       background: var(--surface-3);
       color: var(--text);
+      box-shadow: var(--highlight);
     }
+    .nav-btn.active svg { opacity: 1; }
 
     /* Mobile bottom nav */
     .mobile-nav {
       display: none;
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: rgba(14, 16, 20, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(14, 16, 21, 0.86);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border-top: 1px solid var(--border);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
-      z-index: 40;
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      z-index: 50;
     }
     .mobile-nav-inner {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
+      gap: 2px;
     }
     .m-nav-btn {
       background: transparent;
@@ -153,18 +208,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
       padding: 6px 2px;
+      min-height: 50px;
+      border-radius: 10px;
       font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
+      transition: color 0.15s, transform 0.12s;
+    }
+    .m-nav-btn:active { transform: scale(0.94); }
+    .m-nav-btn .m-icon {
+      width: 34px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s;
     }
     .m-nav-btn.active { color: var(--text); }
+    .m-nav-btn.active .m-icon {
+      background: rgba(255, 255, 255, 0.10);
+    }
 
     @media (max-width: 780px) {
       .desktop-nav { display: none; }
       .mobile-nav { display: block; }
-      .shell { padding: 14px 14px calc(var(--nav-h) + var(--safe-bottom) + 24px); }
+      .shell { padding: calc(12px + var(--safe-top)) 14px calc(var(--nav-h) + var(--safe-bottom) + 26px); }
+      .topbar { padding-bottom: 14px; margin-bottom: 14px; }
+      .input, .select, .table-input { font-size: 16px !important; }
     }
 
     /* Year bar */
@@ -173,78 +246,206 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
     .year-pills {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding: 2px 0;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
     }
     .year-pills::-webkit-scrollbar { display: none; }
     .pill {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-2);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 550;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s;
     }
     .pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill:active { transform: scale(0.96); }
     .pill.active {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(228, 231, 238, 0.14);
     }
 
-    /* Cards & Grids */
+    /* Grids & Cards */
     .grid { display: grid; gap: 14px; }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-hero { grid-template-columns: 1.45fr 1fr; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 920px) {
+      .grid-hero { grid-template-columns: 1fr; }
       .grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .grid { gap: 12px; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--highlight);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
     }
+    @media (max-width: 680px) {
+      .card { padding: 15px; border-radius: 14px; }
+    }
+
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
     .card-title {
       margin: 0;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-2);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.055em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
-    .kpi-label {
+    .card-title svg { width: 14px; height: 14px; color: var(--text-3); }
+
+    /* Hero KPI card */
+    .hero-card {
+      background:
+        radial-gradient(440px 220px at 100% 0%, rgba(255, 255, 255, 0.035), transparent 70%),
+        var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-label {
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-2);
       margin-bottom: 6px;
     }
-    .kpi-val {
-      font-size: 26px;
+    .hero-val {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .hero-unit {
+      font-size: 16px;
+      font-weight: 450;
+      color: var(--text-2);
+      margin-left: 4px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 6px;
+    }
+    .delta-pill {
+      font-size: 12px;
       font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(82, 162, 109, 0.13);
+      border: 1px solid rgba(82, 162, 109, 0.3);
+      color: #8ad0a2;
+      white-space: nowrap;
+    }
+    .delta-pill.neg {
+      background: rgba(204, 93, 105, 0.13);
+      border-color: rgba(204, 93, 105, 0.3);
+      color: #e2919a;
+    }
+
+    .split-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .split-seg { height: 100%; transition: width 0.3s ease; border-radius: 2px; }
+    .split-seg.apple { background: var(--apple); }
+    .split-seg.spotify { background: var(--spotify); }
+    .split-seg.youtube { background: var(--youtube); }
+
+    .platform-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .p-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .p-stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-bottom: 4px;
+    }
+    .p-stat-val {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .kpi-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--highlight);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-mini.wide { grid-column: span 2; }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 650;
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
@@ -254,10 +455,10 @@
       margin-top: 5px;
     }
 
-    /* Legend & Platform colors */
+    /* Legend & Dots */
     .legend {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       font-size: 12px;
       color: var(--text-2);
@@ -268,8 +469,8 @@
       gap: 6px;
     }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       display: inline-block;
       flex-shrink: 0;
@@ -278,31 +479,34 @@
     .dot.spotify { background: var(--spotify); }
     .dot.youtube { background: var(--youtube); }
 
-    .split-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--surface-3);
-      overflow: hidden;
-      display: flex;
-      margin-top: 10px;
+    /* Monthly Chart */
+    .chart-shell {
+      position: relative;
+      padding-top: 8px;
     }
-    .split-seg { height: 100%; transition: width 0.25s; }
-    .split-seg.apple { background: var(--apple); }
-    .split-seg.spotify { background: var(--spotify); }
-    .split-seg.youtube { background: var(--youtube); }
-
-    /* Bar chart */
-    .chart-wrap {
+    .chart-grid-lines {
+      position: absolute;
+      inset: 8px 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .chart-grid-line {
+      border-top: 1px dashed rgba(255, 255, 255, 0.06);
       width: 100%;
-      overflow-x: auto;
     }
     .month-bars {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(12, minmax(22px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(12, minmax(18px, 1fr));
+      gap: 7px;
       align-items: end;
-      height: 170px;
-      padding-top: 14px;
+      height: 185px;
+      z-index: 1;
+    }
+    @media (max-width: 520px) {
+      .month-bars { gap: 4px; height: 165px; }
     }
     .m-col {
       display: flex;
@@ -310,80 +514,86 @@
       align-items: center;
       height: 100%;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 7px;
+      cursor: pointer;
     }
     .m-stack {
       width: 100%;
       max-width: 34px;
-      border-radius: 5px 5px 2px 2px;
+      border-radius: 6px 6px 3px 3px;
       overflow: hidden;
       display: flex;
       flex-direction: column-reverse;
       background: var(--surface-2);
-      min-height: 3px;
-      transition: height 0.25s;
-      cursor: pointer;
+      min-height: 4px;
+      transition: transform 0.16s, filter 0.16s, box-shadow 0.16s;
     }
-    .m-stack:hover { filter: brightness(1.15); }
+    .m-col:hover .m-stack,
+    .m-col.selected .m-stack {
+      filter: brightness(1.16);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+    }
     .m-label {
       font-size: 11px;
       color: var(--text-3);
+      font-weight: 500;
     }
-    .chart-note {
-      margin-top: 10px;
-      font-size: 12px;
+    .m-col.selected .m-label { color: var(--text); }
+    .chart-readout {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
       color: var(--text-2);
-      min-height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+    .chart-readout strong { color: var(--text); }
 
     /* Top list items */
-    .rank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .rank-list { display: flex; flex-direction: column; gap: 7px; }
     .rank-item {
       display: grid;
-      grid-template-columns: 24px 40px 1fr auto;
+      grid-template-columns: 22px 42px 1fr auto;
       align-items: center;
       gap: 11px;
-      padding: 7px 8px;
-      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
       background: var(--surface-2);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, background 0.15s;
     }
-    .rank-item:hover { border-color: var(--border); }
+    .rank-item:hover { border-color: var(--border-strong); background: var(--surface-3); }
     .rank-num {
       font-size: 12px;
       color: var(--text-3);
       text-align: right;
-      font-weight: 500;
+      font-weight: 600;
     }
     .cover {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
       background: var(--surface-3);
       border: 1px solid var(--border);
-      object-fit: cover;
       display: grid;
       place-items: center;
       color: var(--text-3);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       flex-shrink: 0;
       overflow: hidden;
     }
-    .cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rank-main { min-width: 0; }
     .rank-name {
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 550;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -396,29 +606,20 @@
       text-overflow: ellipsis;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      margin-top: 1px;
     }
-    .rank-metric {
-      text-align: right;
-      white-space: nowrap;
-    }
-    .rank-metric strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .rank-metric span {
-      font-size: 11px;
-      color: var(--text-3);
-    }
+    .rank-metric { text-align: right; white-space: nowrap; }
+    .rank-metric strong { display: block; font-size: 13px; font-weight: 600; }
+    .rank-metric span { font-size: 11px; color: var(--text-3); }
     .mini-split {
-      width: 48px;
+      width: 44px;
       height: 3px;
       border-radius: 2px;
-      background: var(--surface-3);
+      background: rgba(255, 255, 255, 0.08);
       display: inline-flex;
       overflow: hidden;
-      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     /* Controls & Inputs */
@@ -433,7 +634,7 @@
       display: inline-flex;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 3px;
       gap: 2px;
     }
@@ -441,40 +642,46 @@
       background: transparent;
       border: none;
       color: var(--text-2);
-      padding: 5px 11px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 550;
       cursor: pointer;
+      transition: all 0.14s;
     }
     .seg button.active {
       background: var(--surface-3);
       color: var(--text);
+      box-shadow: var(--highlight);
     }
     .input, .select {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
+      border-radius: 10px;
+      padding: 8px 12px;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.15s;
     }
     .input:focus, .select:focus { border-color: var(--border-strong); }
     .btn {
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 7px 13px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 550;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.12s;
     }
+    .btn svg { width: 14px; height: 14px; }
     .btn:hover { background: var(--surface-3); }
+    .btn:active { transform: scale(0.97); }
     .btn.primary {
       background: var(--accent);
       color: var(--accent-ink);
@@ -482,13 +689,14 @@
     }
     .btn.primary:hover { filter: brightness(0.92); }
     .btn.danger {
-      border-color: #4a282d;
-      color: #d9828c;
+      border-color: rgba(204, 93, 105, 0.32);
+      color: #df8c95;
+      background: rgba(204, 93, 105, 0.08);
     }
-    .btn.sm { padding: 5px 10px; font-size: 12px; }
+    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
 
     /* Heatmap */
-    .heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
     .heatmap {
       display: grid;
       grid-template-rows: repeat(7, 11px);
@@ -500,24 +708,20 @@
     .hm-cell {
       width: 11px;
       height: 11px;
-      border-radius: 2px;
+      border-radius: 2.5px;
       background: var(--surface-2);
     }
     .hm-l1 { background: #262c38; }
-    .hm-l2 { background: #3f4b61; }
-    .hm-l3 { background: #6d7f9e; }
-    .hm-l4 { background: #b8c4da; }
+    .hm-l2 { background: #414e66; }
+    .hm-l3 { background: #7285a6; }
+    .hm-l4 { background: #c5d0e4; }
 
-    /* Simple horizontal bars */
-    .hbar-list { display: flex; flex-direction: column; gap: 10px; }
-    .hbar-row { display: flex; flex-direction: column; gap: 4px; }
-    .hbar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-    }
+    /* Horizontal bars */
+    .hbar-list { display: flex; flex-direction: column; gap: 11px; }
+    .hbar-row { display: flex; flex-direction: column; gap: 5px; }
+    .hbar-top { display: flex; justify-content: space-between; font-size: 12.5px; gap: 8px; }
     .hbar-track {
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       background: var(--surface-2);
       overflow: hidden;
@@ -525,7 +729,7 @@
     .hbar-fill {
       height: 100%;
       border-radius: 999px;
-      background: #8f9bb3;
+      background: linear-gradient(90deg, #748199, #9aa6be);
     }
 
     /* 24-hour chart */
@@ -534,7 +738,7 @@
       grid-template-columns: repeat(24, 1fr);
       gap: 3px;
       align-items: end;
-      height: 108px;
+      height: 112px;
     }
     .h-col {
       display: flex;
@@ -546,62 +750,58 @@
     }
     .h-bar {
       width: 100%;
-      background: #6c788f;
+      background: #77849c;
       border-radius: 3px 3px 1px 1px;
       min-height: 2px;
     }
-    .h-lbl {
-      font-size: 10px;
-      color: var(--text-3);
-    }
+    .h-lbl { font-size: 10px; color: var(--text-3); }
 
-    /* Waiting / Placeholder cards */
+    /* Waiting states */
     .waiting-box {
       border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 18px 14px;
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
       text-align: center;
       color: var(--text-3);
       font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.012);
     }
     .waiting-box strong {
       display: block;
       color: var(--text-2);
       margin-bottom: 4px;
-      font-weight: 500;
+      font-weight: 550;
     }
 
-    /* Manual monthly table */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    /* Manual table (mobile-optimized) */
+    .data-table { width: 100%; border-collapse: collapse; }
     .data-table th, .data-table td {
-      padding: 8px 6px;
+      padding: 8px 5px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       font-size: 13px;
     }
     .data-table th {
       color: var(--text-2);
-      font-weight: 500;
-      font-size: 12px;
+      font-weight: 550;
+      font-size: 11.5px;
+      white-space: nowrap;
     }
     .table-input {
-      width: 82px;
+      width: 100%;
+      max-width: 86px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 7px;
+      border-radius: 8px;
+      padding: 6px 8px;
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    .table-input:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .table-input:focus { border-color: var(--border-strong); outline: none; }
+    .table-input:disabled { opacity: 0.5; cursor: not-allowed; }
     .badge {
-      font-size: 11px;
+      font-size: 10.5px;
+      font-weight: 550;
       padding: 2px 7px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
@@ -609,26 +809,41 @@
       white-space: nowrap;
     }
     .badge.raw {
-      border-color: #355843;
-      color: #8bc49d;
-      background: #14221a;
+      border-color: rgba(82, 162, 109, 0.35);
+      color: #8ad0a2;
+      background: rgba(82, 162, 109, 0.12);
+    }
+    @media (max-width: 540px) {
+      .hide-xs { display: none; }
+      .table-input { padding: 6px 5px; max-width: 72px; }
     }
 
     /* Dropzone */
     .dropzone {
       border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius);
-      padding: 28px 18px;
+      border-radius: var(--radius-md);
+      padding: 26px 16px;
       text-align: center;
       background: var(--surface-2);
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .dropzone.drag {
+    .dropzone:hover, .dropzone.drag {
       border-color: var(--accent);
       background: var(--surface-3);
     }
-    .dropzone p { margin: 6px 0 0; color: var(--text-2); font-size: 12.5px; }
+    .dropzone-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-2);
+    }
+    .dropzone p { margin: 6px 0 0; color: var(--text-2); font-size: 12.5px; max-width: 540px; margin-inline: auto; }
     .log-box {
       margin-top: 12px;
       background: var(--bg);
@@ -644,16 +859,18 @@
     }
     .log-box.show { display: block; }
 
-    /* Modal */
+    /* Modal (bottom sheet on mobile) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 70;
     }
     .modal-backdrop.show { display: flex; }
     .modal {
@@ -661,10 +878,19 @@
       max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-    .modal h3 { margin: 0 0 14px; font-size: 16px; }
+    @media (max-width: 600px) {
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 18px calc(20px + var(--safe-bottom));
+        border-bottom: none;
+      }
+    }
+    .modal h3 { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 12px; color: var(--text-2); }
 
@@ -679,40 +905,50 @@
     }
     .status-dot {
       width: 8px; height: 8px; border-radius: 999px; display: inline-block;
-      background: var(--text-3); margin-right: 6px;
+      background: var(--text-3); margin-right: 7px;
     }
-    .status-dot.ok { background: var(--spotify); }
-    .tab-view { display: none; }
+    .status-dot.ok { background: var(--spotify); box-shadow: 0 0 8px rgba(82, 162, 109, 0.5); }
+
+    .tab-view { display: none; animation: fadeIn 0.16s ease; }
     .tab-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .record-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
     }
-    .record-row:last-child { border-bottom: none; }
+    .record-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .record-row:first-child { padding-top: 0; }
     .record-row .lbl { color: var(--text-2); font-size: 12.5px; }
-    .record-row .val { text-align: right; font-weight: 500; font-size: 13px; }
-    .record-row .sub { display: block; font-size: 11.5px; color: var(--text-3); font-weight: 400; }
+    .record-row .val { text-align: right; font-weight: 550; font-size: 13px; }
+    .record-row .sub { display: block; font-size: 11.5px; color: var(--text-3); font-weight: 400; margin-top: 1px; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
-      transform: translateX(-50%) translateY(16px);
-      background: var(--surface-3);
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(28, 32, 41, 0.96);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 9px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 80;
+      z-index: 90;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -722,48 +958,103 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d8dce6" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <circle cx="12" cy="12" r="2.5" fill="#d8dce6"></circle>
+          <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="logoBg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#191c23"/>
+                <stop offset="100%" stop-color="#0b0c0f"/>
+              </radialGradient>
+              <linearGradient id="logoSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dce2f0" stop-opacity="0.14"/>
+                <stop offset="48%" stop-color="#dce2f0" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#dce2f0" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" fill="url(#logoBg)"/>
+            <circle cx="256" cy="256" r="196" fill="#16191f" stroke="#485060" stroke-width="5"/>
+            <circle cx="256" cy="256" r="192" fill="url(#logoSheen)"/>
+            <circle cx="256" cy="256" r="172" fill="none" stroke="#d2dae8" stroke-opacity="0.16" stroke-width="3"/>
+            <circle cx="256" cy="256" r="146" fill="none" stroke="#d2dae8" stroke-opacity="0.12" stroke-width="3"/>
+            <circle cx="256" cy="256" r="120" fill="none" stroke="#d2dae8" stroke-opacity="0.16" stroke-width="3"/>
+            <circle cx="256" cy="256" r="80" fill="#0f1115" stroke="#363c49" stroke-width="4"/>
+            <g fill="none" stroke-width="14" stroke-linecap="round">
+              <path d="M 265 194 A 63 63 0 0 1 314 281" stroke="#cc5d69"/>
+              <path d="M 306 294 A 63 63 0 0 1 206 294" stroke="#52a26d"/>
+              <path d="M 198 281 A 63 63 0 0 1 247 194" stroke="#cb804a"/>
+            </g>
+            <circle cx="256" cy="256" r="30" fill="#e2e6ee"/>
+            <circle cx="256" cy="256" r="13" fill="#0b0c0f"/>
           </svg>
         </div>
-        <h1>Ekte Musikk</h1>
-        <span id="demoPill" class="demo-pill">Eksempeldata</span>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>Ekte Musikk</h1>
+            <span id="demoPill" class="demo-pill">Eksempel</span>
+          </div>
+          <div class="brand-sub">
+            <span id="headerSyncDot" class="live-dot"></span>
+            <span id="headerSyncLabel">Lokal lagring</span>
+          </div>
+        </div>
       </div>
 
       <nav class="desktop-nav" aria-label="Hovedmeny">
-        <button class="nav-btn active" data-tab="oversikt">Oversikt</button>
-        <button class="nav-btn" data-tab="topplister">Topplister</button>
-        <button class="nav-btn" data-tab="innsikt">Innsikt</button>
-        <button class="nav-btn" data-tab="historikk">Historikk</button>
-        <button class="nav-btn" data-tab="data">Data &amp; Import</button>
+        <button class="nav-btn active" data-tab="oversikt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Oversikt
+        </button>
+        <button class="nav-btn" data-tab="topplister">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          Topplister
+        </button>
+        <button class="nav-btn" data-tab="innsikt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><polyline points="16 7 21 7 21 12"/></svg>
+          Innsikt
+        </button>
+        <button class="nav-btn" data-tab="historikk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          Historikk
+        </button>
+        <button class="nav-btn" data-tab="data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Data &amp; Import
+        </button>
       </nav>
     </header>
 
     <div class="year-bar" id="yearBar">
       <div class="year-pills" id="yearPills"></div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn sm" id="addYearBtn">+ Nytt år</button>
-      </div>
+      <button class="btn sm" id="addYearBtn" title="Legg til et nytt år">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        År
+      </button>
     </div>
 
     <!-- FANE 1: OVERSIKT -->
     <section id="tab-oversikt" class="tab-view active">
-      <div class="grid grid-4" id="overviewKpis"></div>
+      <div class="grid grid-hero" id="overviewHero"></div>
 
       <div class="card section-gap">
         <div class="card-header">
-          <h2 class="card-title">Lytting per måned</h2>
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Lytting per måned
+          </h2>
           <div class="legend">
             <span class="legend-item"><i class="dot apple"></i>Apple Music</span>
             <span class="legend-item"><i class="dot spotify"></i>Spotify</span>
             <span class="legend-item"><i class="dot youtube"></i>YouTube</span>
           </div>
         </div>
-        <div class="chart-wrap">
+        <div class="chart-shell">
+          <div class="chart-grid-lines" aria-hidden="true">
+            <div class="chart-grid-line"></div>
+            <div class="chart-grid-line"></div>
+            <div class="chart-grid-line"></div>
+          </div>
           <div class="month-bars" id="monthlyChart"></div>
         </div>
-        <div class="chart-note num" id="monthlyNote">Trykk eller hold over en måned for fordeling.</div>
+        <div class="chart-readout num" id="monthlyNote">Trykk på en måned for fordeling.</div>
       </div>
 
       <div class="grid grid-3 section-gap">
@@ -810,9 +1101,9 @@
             <option value="spotify">Spotify</option>
             <option value="youtube">YouTube</option>
           </select>
-          <input class="input" id="topSearch" type="search" placeholder="Søk i listen..." style="flex:1; min-width:160px;" />
+          <input class="input" id="topSearch" type="search" placeholder="Søk i listen..." style="flex:1; min-width:150px;" />
           <button class="btn sm" id="fetchCoversBtn">Hent cover &amp; år</button>
-          <button class="btn sm primary" id="openManualTopBtn">+ Legg til manuelt</button>
+          <button class="btn sm primary" id="openManualTopBtn">+ Legg til</button>
         </div>
         <div class="rank-list" id="fullTopList"></div>
       </div>
@@ -830,45 +1121,33 @@
 
       <div class="grid grid-2 section-gap">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Døgnrytme (kl. 00–23)</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Døgnrytme (kl. 00–23)</h2></div>
           <div id="hourlyContainer"></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Ukedager</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Ukedager</h2></div>
           <div id="weekdayContainer"></div>
         </div>
       </div>
 
       <div class="grid grid-2 section-gap">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Rekorder &amp; streaks</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Rekorder &amp; streaks</h2></div>
           <div id="recordsContainer"></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Lytteatferd</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Lytteatferd</h2></div>
           <div id="behaviorContainer"></div>
         </div>
       </div>
 
       <div class="grid grid-2 section-gap">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Aldri skippet</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Aldri skippet</h2></div>
           <div id="neverSkippedContainer"></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Oftest skippet</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">Oftest skippet</h2></div>
           <div id="mostSkippedContainer"></div>
         </div>
       </div>
@@ -915,9 +1194,7 @@
       </div>
 
       <div class="card section-gap">
-        <div class="card-header">
-          <h2 class="card-title">Første gang hørt</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">Første gang hørt</h2></div>
         <div class="controls">
           <input class="input" id="firstSeenSearch" type="search" placeholder="Søk artist, album eller låt..." style="flex:1; min-width:200px;" />
         </div>
@@ -930,7 +1207,7 @@
       <div class="card">
         <div class="status-row">
           <div>
-            <div style="font-weight:500;">
+            <div style="font-weight:550;">
               <span class="status-dot" id="syncDot"></span>
               <span id="syncText">Lokal lagring</span>
             </div>
@@ -938,7 +1215,8 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn sm" id="toggleDemoBtn">Forhåndsvis eksempeldata</button>
-            <button class="btn sm" id="exportBackupBtn">Last ned sikkerhetskopi</button>
+            <button class="btn sm" id="downloadIconsBtn">Last ned ikon-pakke (.zip)</button>
+            <button class="btn sm" id="exportBackupBtn">Sikkerhetskopi</button>
             <button class="btn sm" id="importBackupBtn">Gjenopprett kopi</button>
             <input type="file" id="backupFileInput" accept=".json" hidden />
           </div>
@@ -948,11 +1226,14 @@
       <div class="card section-gap">
         <div class="card-header">
           <h2 class="card-title">Importer rådata (Apple Music, Spotify, YouTube)</h2>
-          <button class="btn sm danger" id="clearRawBtn">Tøm rådata-cache</button>
+          <button class="btn sm danger" id="clearRawBtn">Tøm cache</button>
         </div>
         <div class="dropzone" id="dropzone">
-          <strong>Slipp ZIP-, JSON- eller CSV-filer her, eller klikk for å velge</strong>
-          <p>Støtter Spotify Extended Streaming History (.zip/.json), Apple Media Services (.zip/.csv) og YouTube Takeout (watch-history.json). Behandles lokalt i nettleseren uten opplasting.</p>
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <strong>Slipp ZIP-, JSON- eller CSV-filer her, eller trykk for å velge</strong>
+          <p>Støtter Spotify Extended Streaming History (.zip/.json), Apple Media Services (.zip/.csv) og YouTube Takeout (watch-history.json). Behandles lokalt i nettleseren.</p>
           <input type="file" id="rawFileInput" multiple accept=".zip,.json,.csv" hidden />
         </div>
         <div class="log-box" id="importLog"></div>
@@ -963,17 +1244,17 @@
           <h2 class="card-title">Manuelle månedstall (<span id="manualYearLabel"></span>)</h2>
           <button class="btn sm primary" id="saveManualMonthsBtn">Lagre månedstall</button>
         </div>
-        <p class="muted" style="margin-top:0;">Legg inn minutter per tjeneste nå. Når du senere importerer rådata for en tjeneste, oppgraderes de månedene automatisk uten dobbelttelling.</p>
+        <p class="muted" style="margin-top:0;">Legg inn minutter per tjeneste nå. Når du importerer rådata senere, oppgraderes de berørte månedene automatisk uten dobbelttelling.</p>
         <div style="overflow-x:auto;">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Måned</th>
-                <th>Apple Music (min)</th>
-                <th>Spotify (min)</th>
-                <th>YouTube (min)</th>
+                <th>Mnd</th>
+                <th><i class="dot apple"></i> Apple</th>
+                <th><i class="dot spotify"></i> Spotify</th>
+                <th><i class="dot youtube"></i> YT</th>
                 <th>Sum</th>
-                <th>Kilde</th>
+                <th class="hide-xs">Kilde</th>
               </tr>
             </thead>
             <tbody id="manualMonthsBody"></tbody>
@@ -982,13 +1263,11 @@
       </div>
 
       <div class="card section-gap">
-        <div class="card-header">
-          <h2 class="card-title">Navnerydding &amp; sammenslåing</h2>
-        </div>
-        <p class="muted" style="margin-top:0;">Remaster- og deluxe-merker renses automatisk ved import. Her kan du i tillegg slå sammen to navn manuelt (f.eks. artist- eller låtvarianter).</p>
+        <div class="card-header"><h2 class="card-title">Navnerydding &amp; sammenslåing</h2></div>
+        <p class="muted" style="margin-top:0;">Remaster- og deluxe-merker renses automatisk ved import. Her kan du slå sammen to navn manuelt.</p>
         <div class="controls">
-          <input class="input" id="aliasFrom" placeholder="Gammelt navn (eksakt)" style="flex:1; min-width:160px;" />
-          <input class="input" id="aliasTo" placeholder="Slå sammen til..." style="flex:1; min-width:160px;" />
+          <input class="input" id="aliasFrom" placeholder="Gammelt navn (eksakt)" style="flex:1; min-width:150px;" />
+          <input class="input" id="aliasTo" placeholder="Slå sammen til..." style="flex:1; min-width:150px;" />
           <button class="btn sm primary" id="addAliasBtn">Legg til regel</button>
         </div>
         <div id="aliasList" class="rank-list"></div>
@@ -1000,23 +1279,23 @@
   <nav class="mobile-nav" aria-label="Mobilmeny">
     <div class="mobile-nav-inner">
       <button class="m-nav-btn active" data-tab="oversikt">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="m-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
         Oversikt
       </button>
       <button class="m-nav-btn" data-tab="topplister">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <span class="m-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg></span>
         Topp
       </button>
       <button class="m-nav-btn" data-tab="innsikt">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><polyline points="17 7 21 7 21 11"/></svg>
+        <span class="m-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><polyline points="16 7 21 7 21 12"/></svg></span>
         Innsikt
       </button>
       <button class="m-nav-btn" data-tab="historikk">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span class="m-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
         Historikk
       </button>
       <button class="m-nav-btn" data-tab="data">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="m-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
         Data
       </button>
     </div>
@@ -1045,11 +1324,11 @@
       <div class="grid grid-2">
         <div class="field">
           <label>Minutter</label>
-          <input class="input" id="mtMinutes" type="number" min="0" placeholder="0" />
+          <input class="input" id="mtMinutes" type="number" min="0" inputmode="numeric" placeholder="0" />
         </div>
         <div class="field">
           <label>Avspillinger (valgfritt)</label>
-          <input class="input" id="mtPlays" type="number" min="0" placeholder="0" />
+          <input class="input" id="mtPlays" type="number" min="0" inputmode="numeric" placeholder="0" />
         </div>
       </div>
       <div class="field">
@@ -1073,27 +1352,22 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================================
-    // 1. FIREBASE-KONFIGURASJON (Lim inn din egen fra Firebase Console)
-    // =========================================================================
     const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBjTGCgTJpeofhLyphkwBn7ye3hX-90dKI",
-  authDomain: "ektemusikk.firebaseapp.com",
-  projectId: "ektemusikk",
-  storageBucket: "ektemusikk.firebasestorage.app",
-  messagingSenderId: "901385757586",
-  appId: "1:901385757586:web:a76582df28909129d0574b",
-  measurementId: "G-EVCDL05JVC"
-};
+      apiKey: "AIzaSyBjTGCgTJpeofhLyphkwBn7ye3hX-90dKI",
+      authDomain: "ektemusikk.firebaseapp.com",
+      projectId: "ektemusikk",
+      storageBucket: "ektemusikk.firebasestorage.app",
+      messagingSenderId: "901385757586",
+      appId: "1:901385757586:web:a76582df28909129d0574b",
+      measurementId: "G-EVCDL05JVC"
+    };
 
     const MONTHS_NO = ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Des"];
+    const MONTHS_FULL = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Desember"];
     const DAYS_NO = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
     const STORAGE_KEY = "ekte_musikk_state_v1";
     const COVER_CACHE_KEY = "ekte_musikk_covers_v1";
 
-    // =========================================================================
-    // 2. TILSTAND & INITIALISERING
-    // =========================================================================
     let db = null;
     let firebaseReady = false;
     let demoMode = false;
@@ -1101,6 +1375,7 @@
     const ui = {
       tab: "oversikt",
       year: "2026",
+      selectedMonthIdx: null,
       topType: "artists",
       topSort: "minutes",
       topPlatform: "all",
@@ -1132,8 +1407,8 @@
           "2026": createEmptyYear(2026),
           "2027": createEmptyYear(2027)
         },
-        aliases: {},       // { "gammelt navn": "nytt navn" }
-        firstSeen: {}      // { "artist:pink floyd": { label, type, ts, platform } }
+        aliases: {},
+        firstSeen: {}
       };
     }
 
@@ -1157,9 +1432,8 @@
     }
 
     function loadCoverCache() {
-      try {
-        return JSON.parse(localStorage.getItem(COVER_CACHE_KEY) || "{}");
-      } catch (e) { return {}; }
+      try { return JSON.parse(localStorage.getItem(COVER_CACHE_KEY) || "{}"); }
+      catch (e) { return {}; }
     }
 
     function saveCoverCache() {
@@ -1168,9 +1442,7 @@
 
     async function persistState(changedYear = null) {
       if (demoMode) return;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(realState));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(realState)); } catch (e) {}
 
       if (firebaseReady && db) {
         try {
@@ -1195,7 +1467,7 @@
     async function initFirebase() {
       const configured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("DIN_");
       if (!configured) {
-        updateSyncUI(false, "Lokal lagring (lim inn Firebase-nøkler for skysynk)");
+        updateSyncUI(false, "Lokal lagring");
         return;
       }
       try {
@@ -1206,9 +1478,7 @@
 
         const snap = await getDocs(collection(db, "ekte_musikk_years"));
         if (!snap.empty) {
-          snap.forEach((d) => {
-            realState.years[d.id] = d.data();
-          });
+          snap.forEach((d) => { realState.years[d.id] = d.data(); });
         }
         const metaSnap = await getDocs(collection(db, "ekte_musikk_meta"));
         metaSnap.forEach((d) => {
@@ -1222,18 +1492,17 @@
         renderAll();
       } catch (err) {
         console.error("Firebase init-feil:", err);
-        updateSyncUI(false, "Kun lokal lagring (sjekk Firebase-oppsett)");
+        updateSyncUI(false, "Kun lokal lagring");
       }
     }
 
     function updateSyncUI(ok, text) {
       document.getElementById("syncDot").classList.toggle("ok", ok);
       document.getElementById("syncText").textContent = text;
+      document.getElementById("headerSyncDot").classList.toggle("ok", ok);
+      document.getElementById("headerSyncLabel").textContent = ok ? "Synkronisert" : text;
     }
 
-    // =========================================================================
-    // 3. INDEXEDDB FOR RÅDATA (HOLDER 100 000+ AVSPILLINGER LOKALT UTEN LAG)
-    // =========================================================================
     const IDB_NAME = "ekte_musikk_raw_v1";
     const IDB_STORE = "plays";
 
@@ -1291,9 +1560,145 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 4. HJELPEFUNKSJONER & NAVNERYDDING
-    // =========================================================================
+    function renderIconToCanvas(size) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const cx = size / 2;
+      const cy = size / 2;
+
+      const bgGrad = ctx.createRadialGradient(cx, cy, size * 0.05, cx, cy, size * 0.72);
+      bgGrad.addColorStop(0, "#191c23");
+      bgGrad.addColorStop(1, "#0a0b0e");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, size, size);
+
+      const outerR = size * 0.378;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = size * 0.06;
+      ctx.shadowOffsetY = size * 0.015;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = "#15181e";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = "#15181e";
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.5, size * 0.0045);
+      ctx.strokeStyle = "#4a5262";
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR - 1, 0, Math.PI * 2);
+      ctx.clip();
+      const sheenGrad = ctx.createLinearGradient(0, 0, size, size);
+      sheenGrad.addColorStop(0, "rgba(224,230,244,0.09)");
+      sheenGrad.addColorStop(0.42, "rgba(224,230,244,0)");
+      sheenGrad.addColorStop(0.58, "rgba(224,230,244,0)");
+      sheenGrad.addColorStop(1, "rgba(224,230,244,0.06)");
+      ctx.fillStyle = sheenGrad;
+      ctx.fillRect(0, 0, size, size);
+      ctx.restore();
+
+      [0.342, 0.307, 0.272, 0.237, 0.202].forEach((gr, idx) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * gr, 0, Math.PI * 2);
+        ctx.strokeStyle = idx % 2 === 0 ? "rgba(212,220,234,0.17)" : "rgba(212,220,234,0.11)";
+        ctx.lineWidth = Math.max(1, size * 0.0026);
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.15, 0, Math.PI * 2);
+      ctx.fillStyle = "#0e1014";
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, size * 0.0035);
+      ctx.strokeStyle = "#383e4c";
+      ctx.stroke();
+
+      const arcR = size * 0.114;
+      const gap = (16 * Math.PI) / 180;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const arcs = [
+        [toRad(-90) + gap / 2, toRad(30) - gap / 2, "#cc5d69"],
+        [toRad(30) + gap / 2, toRad(150) - gap / 2, "#52a26d"],
+        [toRad(150) + gap / 2, toRad(270) - gap / 2, "#cb804a"]
+      ];
+      ctx.lineWidth = Math.max(2.5, size * 0.017);
+      ctx.lineCap = "round";
+      for (const [a0, a1, col] of arcs) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, arcR, a0, a1);
+        ctx.strokeStyle = col;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.056, 0, Math.PI * 2);
+      ctx.fillStyle = "#e2e6ee";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.024, 0, Math.PI * 2);
+      ctx.fillStyle = "#0b0c0f";
+      ctx.fill();
+
+      return c;
+    }
+
+    async function downloadIconPack() {
+      if (typeof JSZip === "undefined") return toast("JSZip laster fortsatt, prøv igjen");
+      const zip = new JSZip();
+      const canvasToBlob = (canvas) => new Promise((res) => canvas.toBlob(res, "image/png"));
+
+      zip.file("apple-touch-icon.png", await canvasToBlob(renderIconToCanvas(180)));
+      zip.file("icon-192.png", await canvasToBlob(renderIconToCanvas(192)));
+      zip.file("icon-512.png", await canvasToBlob(renderIconToCanvas(512)));
+      zip.file("icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#191c23"/>
+      <stop offset="100%" stop-color="#0a0b0e"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dce2f0" stop-opacity="0.10"/>
+      <stop offset="48%" stop-color="#dce2f0" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#dce2f0" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="194" fill="#15181e" stroke="#4a5262" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="192" fill="url(#sheen)"/>
+  <circle cx="256" cy="256" r="175" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="157" fill="none" stroke="#d4dce9" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="139" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="121" fill="none" stroke="#d4dce9" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="103" fill="none" stroke="#d4dce9" stroke-opacity="0.17" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="77" fill="#0e1014" stroke="#383e4c" stroke-width="2"/>
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M 264.1 198.2 A 58.4 58.4 0 0 1 310.1 278.4" stroke="#cc5d69"/>
+    <path d="M 302.5 291.2 A 58.4 58.4 0 0 1 209.5 291.2" stroke="#52a26d"/>
+    <path d="M 201.9 278.4 A 58.4 58.4 0 0 1 247.9 198.2" stroke="#cb804a"/>
+  </g>
+  <circle cx="256" cy="256" r="28.7" fill="#e2e6ee"/>
+  <circle cx="256" cy="256" r="12.3" fill="#0b0c0f"/>
+</svg>`);
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ekte-musikk-ikoner.zip";
+      a.click();
+      toast("Lastet ned ikon-pakke (4 filer)");
+    }
+
     function esc(s) {
       return String(s ?? "")
         .replace(/&/g, "&amp;")
@@ -1302,13 +1707,11 @@
         .replace(/"/g, "&quot;");
     }
 
-    function fmtInt(n) {
-      return Math.round(n || 0).toLocaleString("nb-NO");
-    }
+    function fmtInt(n) { return Math.round(n || 0).toLocaleString("nb-NO"); }
 
     function fmtHours(min) {
       const h = (min || 0) / 60;
-      if (h >= 24) return `${fmtInt(h)} t (${(h / 24).toFixed(1).replace(".", ",")} døgn)`;
+      if (h >= 24) return `${fmtInt(h)} t · ${(h / 24).toFixed(1).replace(".", ",")} døgn`;
       return `${h.toFixed(1).replace(".", ",")} t`;
     }
 
@@ -1362,7 +1765,6 @@
       return { apple, spotify, youtube, total: apple + spotify + youtube, activeMonths };
     }
 
-    // Slå sammen topplister (rådata + manuelle innslag)
     function getCombinedTopList(yearKey, type) {
       const state = getState();
       const yearsToMerge = yearKey === "all"
@@ -1370,7 +1772,6 @@
         : (state.years[yearKey] ? [yearKey] : []);
 
       const map = new Map();
-
       function upsert(key, item) {
         const existing = map.get(key);
         if (!existing) {
@@ -1412,7 +1813,7 @@
 
         const manList = yObj.manualTop?.[type] || [];
         for (const m of manList) {
-          if (coveredPlatforms[m.platform]) continue; // Rådata tar over for den tjenesten
+          if (coveredPlatforms[m.platform]) continue;
           const name = type === "artists" ? applyAlias(m.name) : normalizeTitle(m.name);
           const artist = applyAlias(m.artist || "");
           const key = (type === "artists" ? name : `${name}__${artist}`).toLowerCase();
@@ -1427,7 +1828,6 @@
           });
         }
       }
-
       return Array.from(map.values());
     }
 
@@ -1445,9 +1845,6 @@
       return `<div class="cover">${esc(initials)}</div>`;
     }
 
-    // =========================================================================
-    // 5. PARSING AV RÅDATA (SPOTIFY JSON, APPLE CSV/ZIP, YOUTUBE TAKEOUT)
-    // =========================================================================
     function parseCSV(text) {
       if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
       const rows = [];
@@ -1491,10 +1888,7 @@
     }
 
     async function handleImportFiles(fileList) {
-      if (demoMode) {
-        toast("Slå av eksempeldata før du importerer ekte filer");
-        return;
-      }
+      if (demoMode) return toast("Slå av eksempeldata før du importerer ekte filer");
       const box = document.getElementById("importLog");
       box.textContent = "";
       box.classList.add("show");
@@ -1507,7 +1901,6 @@
       async function processEntry(filename, getText) {
         const lower = filename.toLowerCase();
 
-        // Spotify Extended Streaming History JSON
         if (lower.endsWith(".json") && (lower.includes("streaming_history_audio") || lower.includes("endsong"))) {
           const arr = JSON.parse(await getText());
           let count = 0;
@@ -1539,7 +1932,6 @@
           return;
         }
 
-        // YouTube Takeout watch-history.json (teller musikkvideoer/YouTube Music)
         if (lower.endsWith(".json") && lower.includes("watch-history")) {
           const arr = JSON.parse(await getText());
           let count = 0;
@@ -1554,7 +1946,7 @@
               id: `youtube|${ts}|${track.slice(0, 40)}`,
               platform: "youtube",
               ts,
-              ms: 210000, // YouTube Takeout mangler eksakt spilletid (estimat 3,5 min)
+              ms: 210000,
               track,
               artist,
               album: "",
@@ -1570,7 +1962,6 @@
           return;
         }
 
-        // Apple Music Library / Daily Tracks (brukes til å fylle inn manglende artistnavn)
         if (lower.endsWith(".csv") && lower.includes("play history daily tracks")) {
           const rows = parseCSV(await getText());
           for (const r of rows) {
@@ -1599,7 +1990,6 @@
           return;
         }
 
-        // Apple Music Play Activity CSV
         if (lower.endsWith(".csv") && lower.includes("play activity")) {
           const rows = parseCSV(await getText());
           applePending.push(...rows);
@@ -1612,7 +2002,6 @@
           try {
             const zip = await JSZip.loadAsync(file);
             const entries = Object.values(zip.files).filter((f) => !f.dir);
-            // Kjør oppslagsfiler før Play Activity
             entries.sort((a, b) => (a.name.toLowerCase().includes("play activity") ? 1 : -1));
             for (const entry of entries) {
               const n = entry.name.toLowerCase();
@@ -1628,7 +2017,6 @@
         }
       }
 
-      // Bearbeid Apple Play Activity etter at oppslagsfiler er lest
       let appleCount = 0;
       for (const r of applePending) {
         const eventType = (r["Event Type"] || "").toUpperCase();
@@ -1692,9 +2080,6 @@
       return raw ? String(raw).slice(0, 22) : "Annet";
     }
 
-    // =========================================================================
-    // 6. ANALYSEMOTOR: REGNER UT ALL INNSIKT FRA RÅDATA
-    // =========================================================================
     async function recomputeFromRawCache() {
       const plays = await loadAllRawPlays();
       await refreshRawCount();
@@ -1727,7 +2112,6 @@
         if (!realState.years[yr]) realState.years[yr] = createEmptyYear(yr);
         const yObj = realState.years[yr];
 
-        // Nullstill rådata-tall for dette året før ny beregning
         for (let i = 1; i <= 12; i++) {
           const mm = String(i).padStart(2, "0");
           yObj.months[mm].raw = { apple: 0, spotify: 0, youtube: 0 };
@@ -1744,12 +2128,11 @@
         const countries = {};
         const dayTrackCount = new Map();
 
-        let totalMs = 0, totalPlays = 0, offlineMs = 0, lyricMs = 0;
+        let totalPlays = 0, offlineMs = 0, lyricMs = 0;
         let totalSkips = 0, evalSkips = 0;
         let consecutiveAlbumPlays = 0, albumEligible = 0;
         let firstTrack = null, lastTrack = null;
 
-        // Økt-sporing (pause <= 20 min)
         let curSessStart = null, curSessLast = null, curSessMs = 0, curSessTracks = 0;
         let longestSession = { minutes: 0, tracks: 0, date: "" };
         let prevAlbumKey = "";
@@ -1760,7 +2143,7 @@
           const dd = String(d.getDate()).padStart(2, "0");
           const dateKey = `${yr}-${mm}-${dd}`;
           const hour = d.getHours();
-          const wd = (d.getDay() + 6) % 7; // 0 = Man, 6 = Søn
+          const wd = (d.getDay() + 6) % 7;
 
           lyricMs += ev.lyricMs || 0;
           if (!ev.ms) continue;
@@ -1773,7 +2156,6 @@
           const track = normalizeTitle(ev.track);
           const album = normalizeTitle(ev.album || "");
 
-          totalMs += ev.ms;
           dailyMs[dateKey] = (dailyMs[dateKey] || 0) + ev.ms;
           hourlyMs[hour] += ev.ms;
           weekdayMs[wd] += ev.ms;
@@ -1790,7 +2172,6 @@
             if (!firstTrack) firstTrack = { name: track, artist, ts: ev.ts };
             lastTrack = { name: track, artist, ts: ev.ts };
 
-            // Albumlytting
             if (album) {
               const ak = `${album.toLowerCase()}__${artist.toLowerCase()}`;
               albumEligible++;
@@ -1800,11 +2181,9 @@
               prevAlbumKey = "";
             }
 
-            // Dagsbesettelse
             const dtKey = `${dateKey}|${track}|${artist}`;
             dayTrackCount.set(dtKey, (dayTrackCount.get(dtKey) || 0) + 1);
 
-            // Økt
             if (curSessLast && (ev.ts - curSessLast) <= 20 * 60000) {
               curSessMs += ev.ms;
               curSessTracks++;
@@ -1820,7 +2199,6 @@
             }
           }
 
-          // Topp-kart
           const aKey = artist.toLowerCase();
           if (!artistMap.has(aKey)) artistMap.set(aKey, { name: artist, artist: "", minutes: 0, plays: 0, apple: 0, spotify: 0, youtube: 0 });
           const aObj = artistMap.get(aKey);
@@ -1851,7 +2229,6 @@
           longestSession = { minutes: Math.round(curSessMs / 60000), tracks: curSessTracks, date: new Date(curSessStart).toISOString().slice(0, 10) };
         }
 
-        // Rund av månedstall
         for (let i = 1; i <= 12; i++) {
           const mm = String(i).padStart(2, "0");
           for (const p of ["apple", "spotify", "youtube"]) {
@@ -1859,7 +2236,6 @@
           }
         }
 
-        // Lengste streak og rekorddag
         const dates = Object.keys(dailyMs).sort();
         let recordDay = { date: "", minutes: 0 };
         let bestStreak = { days: 0, start: "", end: "" };
@@ -1879,7 +2255,6 @@
           prevDateObj = dObj;
         }
 
-        // Største dagsbesettelse
         let maxObsession = { name: "", artist: "", count: 0, date: "" };
         for (const [k, count] of dayTrackCount.entries()) {
           if (count > maxObsession.count) {
@@ -1889,14 +2264,8 @@
         }
 
         const tracksArr = Array.from(trackMap.values());
-        const neverSkipped = tracksArr
-          .filter((t) => t.plays >= 5 && t.skips === 0)
-          .sort((a, b) => b.plays - a.plays)
-          .slice(0, 8);
-        const mostSkipped = tracksArr
-          .filter((t) => t.skips >= 3)
-          .sort((a, b) => b.skips - a.skips)
-          .slice(0, 8);
+        const neverSkipped = tracksArr.filter((t) => t.plays >= 5 && t.skips === 0).sort((a, b) => b.plays - a.plays).slice(0, 8);
+        const mostSkipped = tracksArr.filter((t) => t.skips >= 3).sort((a, b) => b.skips - a.skips).slice(0, 8);
 
         const roundTop = (arr) => arr
           .sort((a, b) => b.minutes - a.minutes)
@@ -1941,9 +2310,6 @@
       renderAll();
     }
 
-    // =========================================================================
-    // 7. HENT ALBUMCOVER & UTGIVELSESÅR (iTunes Search API)
-    // =========================================================================
     async function fetchMissingCovers() {
       const types = ["artists", "albums", "tracks"];
       const queue = [];
@@ -1954,10 +2320,7 @@
           if (!coverCache[k]) queue.push({ type: t, name: item.name, artist: item.artist, key: k });
         }
       }
-      if (!queue.length) {
-        toast("Alle topp-cover er allerede hentet");
-        return;
-      }
+      if (!queue.length) return toast("Alle topp-cover er allerede hentet");
       toast(`Henter cover for ${queue.length} innslag...`);
       let fetched = 0;
       for (const q of queue.slice(0, 25)) {
@@ -1984,32 +2347,29 @@
       toast(`Hentet ${fetched} nye coverbilder og utgivelsesår`);
     }
 
-    // =========================================================================
-    // 8. EKSEMPELDATA (FORHÅNDSVISNING UTEN Å RØRE EKTE DATA)
-    // =========================================================================
     function buildDemoState() {
       const y2026 = createEmptyYear(2026);
       const y2025 = createEmptyYear(2025);
       const m26 = [
-        [1520, 120, 40], [1380, 140, 35], [1610, 180, 50], [1420, 210, 30],
-        [1350, 260, 45], [1490, 310, 60], [1680, 380, 80], [1510, 420, 55],
-        [1290, 450, 40], [1180, 490, 35], [1080, 440, 30], [1028, 344, 45]
+        [8225, 290, 0], [7988, 290, 0], [7737, 290, 0], [5776, 290, 0],
+        [7811, 290, 0], [10027, 290, 0], [7990, 290, 0], [9492, 290, 0],
+        [11178, 290, 0], [11716, 291, 0], [16538, 3744, 0], [16429, 0, 0]
       ];
       const m25 = [
-        [1400, 0, 20], [1290, 0, 15], [1510, 0, 30], [1380, 0, 25],
-        [1240, 0, 20], [1410, 0, 40], [1590, 0, 35], [1460, 0, 25],
-        [1310, 0, 20], [1280, 0, 15], [1350, 0, 25], [1420, 0, 30]
+        [883, 0, 0], [3792, 0, 0], [2555, 0, 0], [1722, 0, 0],
+        [1607, 0, 0], [2284, 0, 0], [1477, 0, 0], [4005, 0, 0],
+        [2311, 0, 0], [2659, 0, 0], [4461, 0, 0], [7520, 0, 0]
       ];
       for (let i = 1; i <= 12; i++) {
         const mm = String(i).padStart(2, "0");
         y2026.months[mm] = {
           manual: { apple: 0, spotify: 0, youtube: 0 },
           raw: { apple: m26[i - 1][0], spotify: m26[i - 1][1], youtube: m26[i - 1][2] },
-          rawCovered: { apple: true, spotify: true, youtube: true }
+          rawCovered: { apple: true, spotify: true, youtube: false }
         };
         y2025.months[mm] = {
-          manual: { apple: m25[i - 1][0], spotify: 0, youtube: m25[i - 1][2] },
-          raw: { apple: m25[i - 1][0], spotify: 0, youtube: m25[i - 1][2] },
+          manual: { apple: m25[i - 1][0], spotify: 0, youtube: 0 },
+          raw: { apple: m25[i - 1][0], spotify: 0, youtube: 0 },
           rawCovered: { apple: true, spotify: false, youtube: false }
         };
       }
@@ -2018,74 +2378,71 @@
       for (let d = 0; d < 365; d++) {
         const dt = new Date(Date.UTC(2026, 0, 1 + d));
         const key = dt.toISOString().slice(0, 10);
-        const seed = Math.sin(d * 1.7) * 0.5 + 0.5;
-        const mins = d % 19 === 0 ? 0 : Math.round(18 + seed * 95 + (dt.getUTCDay() === 5 ? 25 : 0));
+        const seed = Math.sin(d * 1.4) * 0.5 + 0.5;
+        const mins = d % 23 === 0 ? 0 : Math.round(140 + seed * 320 + (dt.getUTCDay() === 5 ? 60 : 0));
         if (mins > 0) dailyMs[key] = mins * 60000;
       }
 
       y2026.rawAggregates = {
-        totalPlays: 4820,
-        uniqueArtists: 214,
-        uniqueAlbums: 386,
-        uniqueTracks: 1142,
+        totalPlays: 28410,
+        uniqueArtists: 264,
+        uniqueAlbums: 412,
+        uniqueTracks: 1380,
         dailyMs,
-        hourlyMs: [8,4,2,1,1,3,18,75,92,64,58,70,82,78,96,120,138,130,115,108,118,95,52,24].map((x) => x * 600000),
-        weekdayMs: [2850, 2720, 2910, 2890, 3420, 3210, 2780].map((x) => x * 60000),
-        devices: { "iPhone": 12400 * 60000, "Windows PC": 5100 * 60000, "HomePod": 2100 * 60000, "iPad": 1180 * 60000 },
-        countries: { "NO": 19200 * 60000, "GB": 1580 * 60000 },
-        offlineMin: 1840,
-        lyricMin: 412,
-        skipRate: 14,
-        albumListeningPct: 41,
-        longestStreak: { days: 18, start: "2026-07-04", end: "2026-07-21" },
-        longestSession: { minutes: 142, tracks: 31, date: "2026-08-11" },
-        recordDay: { date: "2026-08-09", minutes: 214 },
+        hourlyMs: [14,8,4,2,2,6,34,110,128,96,88,104,118,112,135,168,188,176,154,148,162,130,78,36].map((x) => x * 600000),
+        weekdayMs: [17800, 16900, 18200, 17900, 21400, 19800, 15552].map((x) => x * 60000),
+        devices: { "iPhone": 74200 * 60000, "Windows PC": 31800 * 60000, "HomePod": 14100 * 60000, "iPad": 7452 * 60000 },
+        countries: { "NO": 122100 * 60000, "GB": 5452 * 60000 },
+        offlineMin: 6840,
+        lyricMin: 912,
+        skipRate: 11,
+        albumListeningPct: 44,
+        longestStreak: { days: 46, start: "2026-10-08", end: "2026-11-22" },
+        longestSession: { minutes: 218, tracks: 46, date: "2026-11-14" },
+        recordDay: { date: "2026-11-21", minutes: 682 },
         firstTrack: { name: "Time", artist: "Pink Floyd", ts: Date.UTC(2026, 0, 1, 9, 15) },
         lastTrack: { name: "Brothers in Arms", artist: "Dire Straits", ts: Date.UTC(2026, 11, 31, 22, 40) },
-        maxObsession: { name: "Sultans of Swing", artist: "Dire Straits", count: 9, date: "2026-04-18" },
+        maxObsession: { name: "Sultans of Swing", artist: "Dire Straits", count: 14, date: "2026-11-11" },
         neverSkipped: [
-          { name: "Time", artist: "Pink Floyd", plays: 38, skips: 0 },
-          { name: "Brothers in Arms", artist: "Dire Straits", plays: 31, skips: 0 },
-          { name: "American Tune", artist: "Paul Simon", plays: 27, skips: 0 },
-          { name: "October 8", artist: "Midnight Choir", plays: 22, skips: 0 }
+          { name: "Time", artist: "Pink Floyd", plays: 94, skips: 0 },
+          { name: "Brothers in Arms", artist: "Dire Straits", plays: 81, skips: 0 },
+          { name: "American Tune", artist: "Paul Simon", plays: 67, skips: 0 },
+          { name: "October 8", artist: "Midnight Choir", plays: 52, skips: 0 }
         ],
         mostSkipped: [
           { name: "Eksempellåt A", artist: "Diverse", plays: 4, skips: 11 },
           { name: "Eksempellåt B", artist: "Diverse", plays: 6, skips: 8 }
         ],
         topArtists: [
-          { name: "Pink Floyd", artist: "", minutes: 2410, plays: 342, apple: 1920, spotify: 440, youtube: 50 },
-          { name: "Paul Simon", artist: "", minutes: 1980, plays: 486, apple: 1580, spotify: 360, youtube: 40 },
-          { name: "Dire Straits", artist: "", minutes: 1740, plays: 298, apple: 1320, spotify: 390, youtube: 30 },
-          { name: "Bruce Springsteen", artist: "", minutes: 1410, plays: 312, apple: 1100, spotify: 280, youtube: 30 },
-          { name: "Leonard Cohen", artist: "", minutes: 1190, plays: 245, apple: 960, spotify: 210, youtube: 20 },
-          { name: "Steely Dan", artist: "", minutes: 940, plays: 184, apple: 720, spotify: 200, youtube: 20 },
-          { name: "Midnight Choir", artist: "", minutes: 820, plays: 176, apple: 690, spotify: 130, youtube: 0 }
+          { name: "Pink Floyd", artist: "", minutes: 14210, plays: 2012, apple: 13200, spotify: 1010, youtube: 0 },
+          { name: "Paul Simon", artist: "", minutes: 11980, plays: 2886, apple: 11220, spotify: 760, youtube: 0 },
+          { name: "Dire Straits", artist: "", minutes: 10740, plays: 1848, apple: 9820, spotify: 920, youtube: 0 },
+          { name: "Bruce Springsteen", artist: "", minutes: 8410, plays: 1812, apple: 7900, spotify: 510, youtube: 0 },
+          { name: "Leonard Cohen", artist: "", minutes: 7190, plays: 1445, apple: 6760, spotify: 430, youtube: 0 }
         ],
         topAlbums: [
-          { name: "The Dark Side of the Moon", artist: "Pink Floyd", minutes: 1180, plays: 210, apple: 920, spotify: 260, youtube: 0 },
-          { name: "Graceland", artist: "Paul Simon", minutes: 990, plays: 248, apple: 790, spotify: 200, youtube: 0 },
-          { name: "Brothers in Arms", artist: "Dire Straits", minutes: 870, plays: 155, apple: 640, spotify: 230, youtube: 0 },
-          { name: "Aja", artist: "Steely Dan", minutes: 680, plays: 118, apple: 510, spotify: 170, youtube: 0 },
-          { name: "Meddle", artist: "Pink Floyd", minutes: 610, plays: 84, apple: 520, spotify: 90, youtube: 0 }
+          { name: "The Dark Side of the Moon", artist: "Pink Floyd", minutes: 6180, plays: 1110, apple: 5620, spotify: 560, youtube: 0 },
+          { name: "Graceland", artist: "Paul Simon", minutes: 5490, plays: 1348, apple: 5090, spotify: 400, youtube: 0 },
+          { name: "Brothers in Arms", artist: "Dire Straits", minutes: 4870, plays: 855, apple: 4340, spotify: 530, youtube: 0 },
+          { name: "Aja", artist: "Steely Dan", minutes: 3680, plays: 618, apple: 3310, spotify: 370, youtube: 0 },
+          { name: "Meddle", artist: "Pink Floyd", minutes: 3210, plays: 444, apple: 2920, spotify: 290, youtube: 0 }
         ],
         topTracks: [
-          { name: "Time", artist: "Pink Floyd", minutes: 340, plays: 49, apple: 260, spotify: 80, youtube: 0 },
-          { name: "Sultans of Swing", artist: "Dire Straits", minutes: 295, plays: 51, apple: 210, spotify: 85, youtube: 0 },
-          { name: "American Tune", artist: "Paul Simon", minutes: 260, plays: 68, apple: 205, spotify: 55, youtube: 0 },
-          { name: "Brothers in Arms", artist: "Dire Straits", minutes: 245, plays: 35, apple: 180, spotify: 65, youtube: 0 },
-          { name: "Englefjes", artist: "Dumdum Boys", minutes: 215, plays: 56, apple: 160, spotify: 55, youtube: 0 }
+          { name: "Time", artist: "Pink Floyd", minutes: 1340, plays: 192, apple: 1180, spotify: 160, youtube: 0 },
+          { name: "Sultans of Swing", artist: "Dire Straits", minutes: 1195, plays: 206, apple: 1010, spotify: 185, youtube: 0 },
+          { name: "American Tune", artist: "Paul Simon", minutes: 960, plays: 248, apple: 855, spotify: 105, youtube: 0 },
+          { name: "Brothers in Arms", artist: "Dire Straits", minutes: 845, plays: 121, apple: 740, spotify: 105, youtube: 0 },
+          { name: "Englefjes", artist: "Dumdum Boys", minutes: 715, plays: 186, apple: 620, spotify: 95, youtube: 0 }
         ]
       };
 
       y2025.rawAggregates = {
         ...y2026.rawAggregates,
         topArtists: [
-          { name: "Paul Simon", artist: "", minutes: 2150, plays: 510, apple: 2150, spotify: 0, youtube: 0 },
-          { name: "Pink Floyd", artist: "", minutes: 1890, plays: 270, apple: 1890, spotify: 0, youtube: 0 },
-          { name: "Johnny Cash", artist: "", minutes: 1320, plays: 390, apple: 1320, spotify: 0, youtube: 0 },
-          { name: "Dire Straits", artist: "", minutes: 1180, plays: 210, apple: 1180, spotify: 0, youtube: 0 },
-          { name: "Coldplay", artist: "", minutes: 940, plays: 225, apple: 940, spotify: 0, youtube: 0 }
+          { name: "Paul Simon", artist: "", minutes: 4150, plays: 910, apple: 4150, spotify: 0, youtube: 0 },
+          { name: "Pink Floyd", artist: "", minutes: 3890, plays: 570, apple: 3890, spotify: 0, youtube: 0 },
+          { name: "Johnny Cash", artist: "", minutes: 2320, plays: 690, apple: 2320, spotify: 0, youtube: 0 },
+          { name: "Dire Straits", artist: "", minutes: 2180, plays: 410, apple: 2180, spotify: 0, youtube: 0 }
         ]
       };
 
@@ -2100,9 +2457,6 @@
       };
     }
 
-    // =========================================================================
-    // 9. RENDERING AV ALLE 5 FANER
-    // =========================================================================
     function renderYearPills() {
       const state = getState();
       const years = Object.keys(state.years).sort((a, b) => Number(b) - Number(a));
@@ -2117,6 +2471,7 @@
       el.querySelectorAll(".pill").forEach((btn) => {
         btn.onclick = () => {
           ui.year = btn.dataset.year;
+          ui.selectedMonthIdx = null;
           renderAll();
         };
       });
@@ -2153,44 +2508,96 @@
       }
 
       const total = apple + spotify + youtube;
-      const daysDiv = Math.max(1, activeMonths * 30.4);
+      const daysDiv = Math.max(1, activeMonths * 30.4375);
       const avgDay = total / daysDiv;
+      const avgMonth = activeMonths ? total / activeMonths : 0;
       const pA = total ? (apple / total) * 100 : 0;
       const pS = total ? (spotify / total) * 100 : 0;
       const pY = total ? (youtube / total) * 100 : 0;
 
-      document.getElementById("overviewKpis").innerHTML = `
-        <div class="card">
-          <div class="kpi-label">Samlet lyttetid</div>
-          <div class="kpi-val num">${fmtInt(total)} <span style="font-size:14px; color:var(--text-2); font-weight:400;">min</span></div>
-          <div class="kpi-sub num">${fmtHours(total)}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Snitt per aktiv dag</div>
-          <div class="kpi-val num">${fmtInt(avgDay)} <span style="font-size:14px; color:var(--text-2); font-weight:400;">min</span></div>
-          <div class="kpi-sub num">${activeMonths} registrerte måneder</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Plattform-fordeling</div>
-          <div class="kpi-val num" style="font-size:17px; padding-top:4px;">
-            ${Math.round(pA)}% / ${Math.round(pS)}% / ${Math.round(pY)}%
+      let deltaHtml = "";
+      if (ui.year !== "all") {
+        const prevYr = String(Number(ui.year) - 1);
+        if (state.years[prevYr]) {
+          const prevTot = getYearTotals(state.years[prevYr]).total;
+          if (prevTot > 0 && total > 0) {
+            const pct = ((total - prevTot) / prevTot) * 100;
+            const sign = pct >= 0 ? "+" : "";
+            deltaHtml = `<span class="delta-pill num ${pct < 0 ? "neg" : ""}">${sign}${pct.toFixed(1).replace(".", ",")}% mot ${prevYr}</span>`;
+          }
+        }
+      }
+
+      let bestIdx = -1, bestVal = 0;
+      monthly.forEach((m, i) => {
+        const s = m.apple + m.spotify + m.youtube;
+        if (s > bestVal) { bestVal = s; bestIdx = i; }
+      });
+
+      document.getElementById("overviewHero").innerHTML = `
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-label">Samlet lyttetid (${ui.year === "all" ? "alle år" : ui.year})</div>
+              <div class="hero-val num">${fmtInt(total)}<span class="hero-unit">min</span></div>
+              <div class="hero-sub num">${fmtHours(total)}</div>
+            </div>
+            ${deltaHtml}
           </div>
-          <div class="split-bar">
-            <div class="split-seg apple" style="width:${pA}%"></div>
-            <div class="split-seg spotify" style="width:${pS}%"></div>
-            <div class="split-seg youtube" style="width:${pY}%"></div>
+          <div>
+            <div class="split-bar">
+              ${pA > 0 ? `<div class="split-seg apple" style="width:${pA}%"></div>` : ""}
+              ${pS > 0 ? `<div class="split-seg spotify" style="width:${pS}%"></div>` : ""}
+              ${pY > 0 ? `<div class="split-seg youtube" style="width:${pY}%"></div>` : ""}
+            </div>
+            <div class="platform-stats">
+              <div class="p-stat">
+                <div class="p-stat-head"><span><i class="dot apple"></i> Apple</span><span class="num">${Math.round(pA)}%</span></div>
+                <div class="p-stat-val num">${fmtInt(apple)} m</div>
+              </div>
+              <div class="p-stat">
+                <div class="p-stat-head"><span><i class="dot spotify"></i> Spotify</span><span class="num">${Math.round(pS)}%</span></div>
+                <div class="p-stat-val num">${fmtInt(spotify)} m</div>
+              </div>
+              <div class="p-stat">
+                <div class="p-stat-head"><span><i class="dot youtube"></i> YouTube</span><span class="num">${Math.round(pY)}%</span></div>
+                <div class="p-stat-val num">${fmtInt(youtube)} m</div>
+              </div>
+            </div>
           </div>
-          <div class="kpi-sub num">Apple ${fmtInt(apple)} · Spotify ${fmtInt(spotify)} · YT ${fmtInt(youtube)}</div>
         </div>
-        <div class="card">
-          <div class="kpi-label">${hasRaw ? "Avspillinger & bredde" : "Dypdykk-status"}</div>
-          <div class="kpi-val num">${hasRaw ? fmtInt(totalPlays) : "Manuell"}</div>
-          <div class="kpi-sub num">${hasRaw ? `${fmtInt(uniqueArtists)} artister · ${fmtInt(uniqueTracks)} låter` : "Venter på Apple/Spotify-eksport"}</div>
+
+        <div class="kpi-stack">
+          <div class="kpi-mini">
+            <div class="kpi-label">Snitt per dag</div>
+            <div>
+              <div class="kpi-val num">${fmtInt(avgDay)} <span style="font-size:13px; color:var(--text-2); font-weight:450;">min</span></div>
+              <div class="kpi-sub num">${fmtInt(avgMonth)} min / mnd</div>
+            </div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label">Beste måned</div>
+            <div>
+              <div class="kpi-val num">${bestIdx >= 0 ? MONTHS_NO[bestIdx] : "–"}</div>
+              <div class="kpi-sub num">${bestIdx >= 0 ? `${fmtInt(bestVal)} min` : "Ingen data"}</div>
+            </div>
+          </div>
+          <div class="kpi-mini wide">
+            <div class="kpi-label">
+              <span>${hasRaw ? "Avspillinger & bredde" : "Datadekning"}</span>
+              <span class="badge ${hasRaw ? "raw" : ""}">${hasRaw ? "Rådata" : "Manuell"}</span>
+            </div>
+            <div>
+              <div class="kpi-val num">${hasRaw ? `${fmtInt(totalPlays)} avspillinger` : `${activeMonths} registrerte måneder`}</div>
+              <div class="kpi-sub num">${hasRaw ? `${fmtInt(uniqueArtists)} unike artister · ${fmtInt(uniqueTracks)} unike låter` : "Slipp Apple/Spotify-ZIP under Data for full detaljgrad"}</div>
+            </div>
+          </div>
         </div>
       `;
 
-      // Månedskurve
       const maxM = Math.max(1, ...monthly.map((m) => m.apple + m.spotify + m.youtube));
+      if (ui.selectedMonthIdx === null && bestIdx >= 0) ui.selectedMonthIdx = bestIdx;
+
       const chartEl = document.getElementById("monthlyChart");
       chartEl.innerHTML = monthly.map((m, i) => {
         const sum = m.apple + m.spotify + m.youtube;
@@ -2198,9 +2605,10 @@
         const aH = sum ? (m.apple / sum) * 100 : 0;
         const sH = sum ? (m.spotify / sum) * 100 : 0;
         const yH = sum ? (m.youtube / sum) * 100 : 0;
+        const sel = ui.selectedMonthIdx === i ? "selected" : "";
         return `
-          <div class="m-col">
-            <div class="m-stack" style="height:${hPct}%" data-mi="${i}">
+          <div class="m-col ${sel}" data-mi="${i}">
+            <div class="m-stack" style="height:${hPct}%">
               <div style="height:${aH}%; background:var(--apple)"></div>
               <div style="height:${sH}%; background:var(--spotify)"></div>
               <div style="height:${yH}%; background:var(--youtube)"></div>
@@ -2210,16 +2618,28 @@
         `;
       }).join("");
 
-      chartEl.querySelectorAll(".m-stack").forEach((bar) => {
-        const show = () => {
-          const idx = Number(bar.dataset.mi);
-          const m = monthly[idx];
-          const sum = m.apple + m.spotify + m.youtube;
-          document.getElementById("monthlyNote").textContent =
-            `${MONTHS_NO[idx]}: ${fmtInt(sum)} min totalt (Apple ${fmtInt(m.apple)} · Spotify ${fmtInt(m.spotify)} · YouTube ${fmtInt(m.youtube)})`;
+      function updateMonthReadout(idx) {
+        if (idx === null || idx < 0) {
+          document.getElementById("monthlyNote").innerHTML = `<span>Ingen månedstall registrert for valgt periode.</span>`;
+          return;
+        }
+        const m = monthly[idx];
+        const sum = m.apple + m.spotify + m.youtube;
+        document.getElementById("monthlyNote").innerHTML = `
+          <span><strong>${MONTHS_FULL[idx]}</strong> · ${fmtInt(sum)} min (${fmtHours(sum)})</span>
+          <span>Apple ${fmtInt(m.apple)} · Spotify ${fmtInt(m.spotify)} · YT ${fmtInt(m.youtube)}</span>
+        `;
+      }
+      updateMonthReadout(ui.selectedMonthIdx);
+
+      chartEl.querySelectorAll(".m-col").forEach((col) => {
+        const select = () => {
+          ui.selectedMonthIdx = Number(col.dataset.mi);
+          chartEl.querySelectorAll(".m-col").forEach((c) => c.classList.toggle("selected", c === col));
+          updateMonthReadout(ui.selectedMonthIdx);
         };
-        bar.onmouseenter = show;
-        bar.onclick = show;
+        col.onclick = select;
+        col.onmouseenter = select;
       });
 
       renderMiniTop("ovTopArtists", "artists");
@@ -2229,15 +2649,11 @@
 
     function renderMiniTop(containerId, type) {
       const el = document.getElementById(containerId);
-      const list = getCombinedTopList(ui.year, type)
-        .sort((a, b) => b.minutes - a.minutes)
-        .slice(0, 5);
-
+      const list = getCombinedTopList(ui.year, type).sort((a, b) => b.minutes - a.minutes).slice(0, 5);
       if (!list.length) {
         el.innerHTML = `<div class="waiting-box"><strong>Ingen oppføringer ennå</strong>Legg inn manuelt under Topplister eller importer rådata.</div>`;
         return;
       }
-
       el.innerHTML = list.map((item, i) => `
         <div class="rank-item">
           <div class="rank-num num">${i + 1}</div>
@@ -2257,25 +2673,21 @@
     function renderTopLists() {
       let list = getCombinedTopList(ui.year, ui.topType);
       if (ui.topPlatform !== "all") {
-        list = list
-          .map((x) => ({ ...x, sortMin: x[ui.topPlatform] || 0 }))
-          .filter((x) => x.sortMin > 0);
+        list = list.map((x) => ({ ...x, sortMin: x[ui.topPlatform] || 0 })).filter((x) => x.sortMin > 0);
       } else {
         list = list.map((x) => ({ ...x, sortMin: x.minutes }));
       }
 
       if (ui.topSearch.trim()) {
         const q = ui.topSearch.trim().toLowerCase();
-        list = list.filter((x) =>
-          x.name.toLowerCase().includes(q) || (x.artist || "").toLowerCase().includes(q)
-        );
+        list = list.filter((x) => x.name.toLowerCase().includes(q) || (x.artist || "").toLowerCase().includes(q));
       }
 
       list.sort((a, b) => ui.topSort === "plays" ? (b.plays - a.plays || b.sortMin - a.sortMin) : (b.sortMin - a.sortMin));
 
       const el = document.getElementById("fullTopList");
       if (!list.length) {
-        el.innerHTML = `<div class="waiting-box"><strong>Ingen treff</strong>Bruk «+ Legg til manuelt» for å legge inn toppartister/album nå, eller importer rådata når filene kommer.</div>`;
+        el.innerHTML = `<div class="waiting-box"><strong>Ingen treff</strong>Bruk «+ Legg til» for å legge inn toppartister eller album nå, eller importer rådata når eksportfilene kommer.</div>`;
         return;
       }
 
@@ -2312,16 +2724,14 @@
       const state = getState();
       const targetYear = ui.year === "all" ? Object.keys(state.years).sort().pop() : ui.year;
       const agg = state.years[targetYear]?.rawAggregates;
-
-      const waitHtml = (title, desc) =>
-        `<div class="waiting-box"><strong>${title}</strong>${desc}</div>`;
+      const waitHtml = (title, desc) => `<div class="waiting-box"><strong>${title}</strong>${desc}</div>`;
 
       if (!agg) {
         document.getElementById("heatmapNote").textContent = "";
         document.getElementById("heatmapContainer").innerHTML = waitHtml("Venter på rådata", "Årskalenderen fylles ut automatisk for alle 365 dager når Apple Music- eller Spotify-eksporten importeres.");
         document.getElementById("hourlyContainer").innerHTML = waitHtml("Venter på rådata", "Viser når på døgnet du hører mest musikk.");
         document.getElementById("weekdayContainer").innerHTML = waitHtml("Venter på rådata", "Fordeling fra mandag til søndag.");
-        document.getElementById("recordsContainer").innerHTML = waitHtml("Venter på rådata", "Lengste streak, rekorddag, lengste økt, største dagsbesettelse samt årets første og siste låt.");
+        document.getElementById("recordsContainer").innerHTML = waitHtml("Venter på rådata", "Lengste streak, rekorddag, lengste økt, dagsbesettelse samt årets første og siste låt.");
         document.getElementById("behaviorContainer").innerHTML = waitHtml("Venter på rådata", "Skip-prosent, albumlytting vs. enkeltlåter, offline-tid og sangtekst-tid.");
         document.getElementById("neverSkippedContainer").innerHTML = waitHtml("Venter på rådata", "Låter du har hørt mange ganger uten å hoppe over én eneste gang.");
         document.getElementById("mostSkippedContainer").innerHTML = waitHtml("Venter på rådata", "Låter du oftest hopper over.");
@@ -2331,7 +2741,6 @@
         return;
       }
 
-      // 1. Heatmap
       const yrNum = Number(targetYear);
       const start = new Date(Date.UTC(yrNum, 0, 1));
       const startOffset = (start.getUTCDay() + 6) % 7;
@@ -2348,10 +2757,9 @@
         cells += `<div class="hm-cell ${lvl}" title="${key}: ${fmtInt(ms / 60000)} min"></div>`;
       }
       const activeDays = Object.values(agg.dailyMs || {}).filter((v) => v > 0).length;
-      document.getElementById("heatmapNote").textContent = `${activeDays} av ${daysInYear} dager med musikk (${targetYear})`;
+      document.getElementById("heatmapNote").textContent = `${activeDays} av ${daysInYear} dager (${targetYear})`;
       document.getElementById("heatmapContainer").innerHTML = `<div class="heatmap-scroll"><div class="heatmap">${cells}</div></div>`;
 
-      // 2. Døgnrytme
       const maxH = Math.max(1, ...(agg.hourlyMs || [1]));
       document.getElementById("hourlyContainer").innerHTML = `
         <div class="hour-bars">
@@ -2364,7 +2772,6 @@
         </div>
       `;
 
-      // 3. Ukedager
       const maxW = Math.max(1, ...(agg.weekdayMs || [1]));
       document.getElementById("weekdayContainer").innerHTML = `
         <div class="hbar-list">
@@ -2377,45 +2784,24 @@
         </div>
       `;
 
-      // 4. Rekorder
       const fmtDate = (iso) => iso ? iso.split("-").reverse().join(".") : "–";
       document.getElementById("recordsContainer").innerHTML = `
-        <div class="record-row">
-          <span class="lbl">Lengste streak</span>
-          <span class="val num">${agg.longestStreak?.days || 0} dager<span class="sub">${fmtDate(agg.longestStreak?.start)} – ${fmtDate(agg.longestStreak?.end)}</span></span>
-        </div>
-        <div class="record-row">
-          <span class="lbl">Rekorddag</span>
-          <span class="val num">${fmtInt(agg.recordDay?.minutes)} min<span class="sub">${fmtDate(agg.recordDay?.date)}</span></span>
-        </div>
-        <div class="record-row">
-          <span class="lbl">Lengste sammenhengende økt</span>
-          <span class="val num">${fmtInt(agg.longestSession?.minutes)} min<span class="sub">${agg.longestSession?.tracks || 0} låter · ${fmtDate(agg.longestSession?.date)}</span></span>
-        </div>
-        <div class="record-row">
-          <span class="lbl">Største dagsbesettelse</span>
-          <span class="val">${esc(agg.maxObsession?.name || "–")}<span class="sub num">${agg.maxObsession?.count || 0} ganger på én dag (${fmtDate(agg.maxObsession?.date)})</span></span>
-        </div>
-        <div class="record-row">
-          <span class="lbl">Årets første låt</span>
-          <span class="val">${esc(agg.firstTrack?.name || "–")}<span class="sub">${esc(agg.firstTrack?.artist || "")}</span></span>
-        </div>
-        <div class="record-row">
-          <span class="lbl">Årets siste låt</span>
-          <span class="val">${esc(agg.lastTrack?.name || "–")}<span class="sub">${esc(agg.lastTrack?.artist || "")}</span></span>
-        </div>
+        <div class="record-row"><span class="lbl">Lengste streak</span><span class="val num">${agg.longestStreak?.days || 0} dager<span class="sub">${fmtDate(agg.longestStreak?.start)} – ${fmtDate(agg.longestStreak?.end)}</span></span></div>
+        <div class="record-row"><span class="lbl">Rekorddag</span><span class="val num">${fmtInt(agg.recordDay?.minutes)} min<span class="sub">${fmtDate(agg.recordDay?.date)}</span></span></div>
+        <div class="record-row"><span class="lbl">Lengste økt</span><span class="val num">${fmtInt(agg.longestSession?.minutes)} min<span class="sub">${agg.longestSession?.tracks || 0} låter · ${fmtDate(agg.longestSession?.date)}</span></span></div>
+        <div class="record-row"><span class="lbl">Største dagsbesettelse</span><span class="val">${esc(agg.maxObsession?.name || "–")}<span class="sub num">${agg.maxObsession?.count || 0} ganger (${fmtDate(agg.maxObsession?.date)})</span></span></div>
+        <div class="record-row"><span class="lbl">Årets første låt</span><span class="val">${esc(agg.firstTrack?.name || "–")}<span class="sub">${esc(agg.firstTrack?.artist || "")}</span></span></div>
+        <div class="record-row"><span class="lbl">Årets siste låt</span><span class="val">${esc(agg.lastTrack?.name || "–")}<span class="sub">${esc(agg.lastTrack?.artist || "")}</span></span></div>
       `;
 
-      // 5. Lytteatferd
       document.getElementById("behaviorContainer").innerHTML = `
         <div class="record-row"><span class="lbl">Skip-prosent</span><span class="val num">${agg.skipRate ?? 0}%</span></div>
         <div class="record-row"><span class="lbl">Albumlytting (spor i rekkefølge)</span><span class="val num">${agg.albumListeningPct ?? 0}%</span></div>
         <div class="record-row"><span class="lbl">Offline-lytting</span><span class="val num">${fmtInt(agg.offlineMin)} min</span></div>
-        <div class="record-row"><span class="lbl">Tid med sangtekst åpen (Apple)</span><span class="val num">${fmtInt(agg.lyricMin)} min</span></div>
+        <div class="record-row"><span class="lbl">Tid med sangtekst (Apple)</span><span class="val num">${fmtInt(agg.lyricMin)} min</span></div>
         <div class="record-row"><span class="lbl">Unike artister / album / låter</span><span class="val num">${fmtInt(agg.uniqueArtists)} / ${fmtInt(agg.uniqueAlbums)} / ${fmtInt(agg.uniqueTracks)}</span></div>
       `;
 
-      // 6. Aldri / oftest skippet
       const renderSkipList = (arr, emptyMsg, isSkip) => {
         if (!arr?.length) return `<div class="muted">${emptyMsg}</div>`;
         return `<div class="rank-list">${arr.map((t, i) => `
@@ -2429,7 +2815,6 @@
       document.getElementById("neverSkippedContainer").innerHTML = renderSkipList(agg.neverSkipped, "Ingen låter med minst 5 avspillinger uten skip ennå.", false);
       document.getElementById("mostSkippedContainer").innerHTML = renderSkipList(agg.mostSkipped, "Ingen tydelige skip-mønstre funnet.", true);
 
-      // 7. Enheter & land
       const renderMapBars = (obj) => {
         const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
         if (!entries.length) return `<div class="muted">Ingen data registrert.</div>`;
@@ -2444,7 +2829,6 @@
       document.getElementById("devicesContainer").innerHTML = renderMapBars(agg.devices);
       document.getElementById("countriesContainer").innerHTML = renderMapBars(agg.countries);
 
-      // 8. Tiår (fra hentede utgivelsesår i coverCache)
       const decadeTotals = {};
       let yearWeightedSum = 0, yearMinSum = 0;
       for (const al of (agg.topAlbums || [])) {
@@ -2463,7 +2847,7 @@
           renderMapBars(decadeTotals);
       } else {
         document.getElementById("decadesContainer").innerHTML =
-          `<div class="muted">Gå til <strong>Topplister</strong> og trykk <strong>Hent cover &amp; år</strong> for å regne ut tiår-fordeling og gjennomsnittlig utgivelsesår.</div>`;
+          `<div class="muted">Gå til <strong>Topplister</strong> og trykk <strong>Hent cover &amp; år</strong> for å regne ut tiår-fordeling.</div>`;
       }
     }
 
@@ -2499,10 +2883,7 @@
         </div>
       `;
 
-      // Hall of Fame
-      const allArtists = getCombinedTopList("all", "artists")
-        .sort((a, b) => b.minutes - a.minutes)
-        .slice(0, 8);
+      const allArtists = getCombinedTopList("all", "artists").sort((a, b) => b.minutes - a.minutes).slice(0, 8);
       document.getElementById("hallOfFameContainer").innerHTML = allArtists.length
         ? allArtists.map((a, i) => `
             <div class="rank-item">
@@ -2514,7 +2895,6 @@
           `).join("")
         : `<div class="muted">Legg inn artister eller importer rådata for å bygge Hall of Fame.</div>`;
 
-      // Nye oppdagelser og glemte favoritter (sammenlign siste år med forrige)
       const curYr = ui.year === "all" ? years[years.length - 1] : ui.year;
       const prevYr = String(Number(curYr) - 1);
       const curList = getCombinedTopList(curYr, "artists");
@@ -2532,10 +2912,8 @@
         `;
       } else {
         document.getElementById("discoveryContainer").innerHTML =
-          `<div class="waiting-box"><strong>Trenger minst to år med artistdata</strong>Når du har data fra både f.eks. 2025 og 2026 dukker nye oppdagelser og glemte favoritter opp her.</div>`;
+          `<div class="waiting-box"><strong>Trenger minst to år med artistdata</strong>Når du har data fra f.eks. 2025 og 2026 dukker nye oppdagelser og glemte favoritter opp her.</div>`;
       }
-
-      // Første gang hørt
       renderFirstSeen();
     }
 
@@ -2578,27 +2956,38 @@
 
       const tbody = document.getElementById("manualMonthsBody");
       let rowsHtml = "";
+      let sumA = 0, sumS = 0, sumY = 0;
       for (let i = 1; i <= 12; i++) {
         const mm = String(i).padStart(2, "0");
         const m = yObj.months[mm];
         const eff = getMonthMinutes(yObj, mm);
+        sumA += eff.apple; sumS += eff.spotify; sumY += eff.youtube;
         const aDis = m.rawCovered?.apple ? "disabled" : "";
         const sDis = m.rawCovered?.spotify ? "disabled" : "";
         const yDis = m.rawCovered?.youtube ? "disabled" : "";
         rowsHtml += `
           <tr>
             <td>${MONTHS_NO[i - 1]}</td>
-            <td><input class="table-input" type="number" min="0" data-mm="${mm}" data-p="apple" value="${eff.apple}" ${aDis} /></td>
-            <td><input class="table-input" type="number" min="0" data-mm="${mm}" data-p="spotify" value="${eff.spotify}" ${sDis} /></td>
-            <td><input class="table-input" type="number" min="0" data-mm="${mm}" data-p="youtube" value="${eff.youtube}" ${yDis} /></td>
+            <td><input class="table-input" type="number" inputmode="numeric" min="0" data-mm="${mm}" data-p="apple" value="${eff.apple}" ${aDis} /></td>
+            <td><input class="table-input" type="number" inputmode="numeric" min="0" data-mm="${mm}" data-p="spotify" value="${eff.spotify}" ${sDis} /></td>
+            <td><input class="table-input" type="number" inputmode="numeric" min="0" data-mm="${mm}" data-p="youtube" value="${eff.youtube}" ${yDis} /></td>
             <td class="num">${fmtInt(eff.total)}</td>
-            <td><span class="badge ${eff.hasRaw ? "raw" : ""}">${eff.hasRaw ? "Rådata" : "Manuell"}</span></td>
+            <td class="hide-xs"><span class="badge ${eff.hasRaw ? "raw" : ""}">${eff.hasRaw ? "Rådata" : "Manuell"}</span></td>
           </tr>
         `;
       }
+      rowsHtml += `
+        <tr style="font-weight:600; background:var(--surface-2);">
+          <td>Totalt</td>
+          <td class="num" style="text-align:right; padding-right:10px;">${fmtInt(sumA)}</td>
+          <td class="num" style="text-align:right; padding-right:10px;">${fmtInt(sumS)}</td>
+          <td class="num" style="text-align:right; padding-right:10px;">${fmtInt(sumY)}</td>
+          <td class="num">${fmtInt(sumA + sumS + sumY)}</td>
+          <td class="hide-xs"></td>
+        </tr>
+      `;
       tbody.innerHTML = rowsHtml;
 
-      // Aliaser
       const aliasEntries = Object.entries(state.aliases || {});
       document.getElementById("aliasList").innerHTML = aliasEntries.length
         ? aliasEntries.map(([from, to]) => `
@@ -2629,9 +3018,6 @@
       renderDataTab();
     }
 
-    // =========================================================================
-    // 10. HENDELSER & INTERAKSJON
-    // =========================================================================
     function switchTab(tab) {
       ui.tab = tab;
       document.querySelectorAll(".tab-view").forEach((s) => s.classList.toggle("active", s.id === `tab-${tab}`));
@@ -2653,19 +3039,19 @@
     });
 
     document.getElementById("addYearBtn").onclick = async () => {
-      const yr = prompt("Skriv inn årstall (f.eks. 2025):");
+      const yr = prompt("Skriv inn årstall (f.eks. 2028):");
       if (!yr || !/^\d{4}$/.test(yr.trim())) return;
       const key = yr.trim();
       if (!realState.years[key]) {
         realState.years[key] = createEmptyYear(key);
         ui.year = key;
+        ui.selectedMonthIdx = null;
         await persistState(key);
         renderAll();
         toast(`La til ${key}`);
       }
     };
 
-    // Toppliste-kontroller
     document.querySelectorAll("#topTypeSeg button").forEach((b) => {
       b.onclick = () => {
         ui.topType = b.dataset.type;
@@ -2684,9 +3070,10 @@
     document.getElementById("topSearch").oninput = (e) => { ui.topSearch = e.target.value; renderTopLists(); };
     document.getElementById("firstSeenSearch").oninput = (e) => { ui.firstSeenQuery = e.target.value; renderFirstSeen(); };
     document.getElementById("fetchCoversBtn").onclick = fetchMissingCovers;
+    document.getElementById("downloadIconsBtn").onclick = downloadIconPack;
 
-    // Manuell toppliste-modal
     const modal = document.getElementById("manualTopModal");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("show"); };
     document.getElementById("mtType").onchange = (e) => {
       document.getElementById("mtArtistWrap").style.display = e.target.value === "artists" ? "none" : "flex";
     };
@@ -2720,7 +3107,6 @@
       toast("Lagt til i topplisten");
     };
 
-    // Lagre manuelle månedstall
     document.getElementById("saveManualMonthsBtn").onclick = async () => {
       if (demoMode) return toast("Slå av eksempeldata før du lagrer");
       const yr = document.getElementById("manualYearLabel").textContent;
@@ -2735,7 +3121,6 @@
       toast(`Lagret månedstall for ${yr}`);
     };
 
-    // Dropzone & filimport
     const dropzone = document.getElementById("dropzone");
     const rawInput = document.getElementById("rawFileInput");
     dropzone.onclick = () => rawInput.click();
@@ -2751,7 +3136,6 @@
       e.target.value = "";
     };
 
-    // Aliaser
     document.getElementById("addAliasBtn").onclick = async () => {
       if (demoMode) return toast("Slå av eksempeldata først");
       const from = document.getElementById("aliasFrom").value.trim();
@@ -2766,11 +3150,11 @@
       toast("Sammenslåingsregel lagret");
     };
 
-    // Eksempeldata, backup og tømming
     document.getElementById("toggleDemoBtn").onclick = () => {
       demoMode = !demoMode;
       if (demoMode && !demoState) demoState = buildDemoState();
       ui.year = demoMode ? "2026" : (Object.keys(realState.years).sort().pop() || "2026");
+      ui.selectedMonthIdx = null;
       renderAll();
       toast(demoMode ? "Viser eksempeldata" : "Tilbake til dine data");
     };
@@ -2807,12 +3191,10 @@
       toast("Lokal rådata-cache tømt");
     };
 
-    // PWA Service Worker
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Oppstart
     renderAll();
     refreshRawCount();
     initFirebase();
