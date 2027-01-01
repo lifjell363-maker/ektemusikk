@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ekte Musikk" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3" />
+  <link rel="manifest" href="./manifest.json?v=3" />
   <title>Ekte Musikk</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -960,30 +960,34 @@
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="logoBg" cx="50%" cy="50%" r="65%">
-                <stop offset="0%" stop-color="#191c23"/>
-                <stop offset="100%" stop-color="#0b0c0f"/>
-              </radialGradient>
+              <linearGradient id="logoBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#202020"/>
+                <stop offset="100%" stop-color="#0f0f0f"/>
+              </linearGradient>
+              <linearGradient id="logoDisc" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3e4046"/>
+                <stop offset="100%" stop-color="#24262a"/>
+              </linearGradient>
               <linearGradient id="logoSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#dce2f0" stop-opacity="0.14"/>
-                <stop offset="48%" stop-color="#dce2f0" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#dce2f0" stop-opacity="0.08"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+                <stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
               </linearGradient>
             </defs>
             <rect width="512" height="512" fill="url(#logoBg)"/>
-            <circle cx="256" cy="256" r="196" fill="#16191f" stroke="#485060" stroke-width="5"/>
-            <circle cx="256" cy="256" r="192" fill="url(#logoSheen)"/>
-            <circle cx="256" cy="256" r="172" fill="none" stroke="#d2dae8" stroke-opacity="0.16" stroke-width="3"/>
-            <circle cx="256" cy="256" r="146" fill="none" stroke="#d2dae8" stroke-opacity="0.12" stroke-width="3"/>
-            <circle cx="256" cy="256" r="120" fill="none" stroke="#d2dae8" stroke-opacity="0.16" stroke-width="3"/>
-            <circle cx="256" cy="256" r="80" fill="#0f1115" stroke="#363c49" stroke-width="4"/>
-            <g fill="none" stroke-width="14" stroke-linecap="round">
-              <path d="M 265 194 A 63 63 0 0 1 314 281" stroke="#cc5d69"/>
-              <path d="M 306 294 A 63 63 0 0 1 206 294" stroke="#52a26d"/>
-              <path d="M 198 281 A 63 63 0 0 1 247 194" stroke="#cb804a"/>
+            <circle cx="256" cy="256" r="200" fill="url(#logoDisc)" stroke="#9ba2af" stroke-opacity="0.65" stroke-width="5"/>
+            <circle cx="256" cy="256" r="196" fill="url(#logoSheen)"/>
+            <circle cx="256" cy="256" r="176" fill="none" stroke="#ebf0f8" stroke-opacity="0.28" stroke-width="3"/>
+            <circle cx="256" cy="256" r="148" fill="none" stroke="#ebf0f8" stroke-opacity="0.18" stroke-width="3"/>
+            <circle cx="256" cy="256" r="120" fill="none" stroke="#ebf0f8" stroke-opacity="0.26" stroke-width="3"/>
+            <circle cx="256" cy="256" r="96" fill="#16171b" stroke="#5f6470" stroke-width="4"/>
+            <g fill="none" stroke-width="18" stroke-linecap="round">
+              <path d="M 268 180 A 77 77 0 0 1 328 286" stroke="#f44e60"/>
+              <path d="M 317 302 A 77 77 0 0 1 195 302" stroke="#3ece70"/>
+              <path d="M 184 286 A 77 77 0 0 1 244 180" stroke="#f59242"/>
             </g>
-            <circle cx="256" cy="256" r="30" fill="#e2e6ee"/>
-            <circle cx="256" cy="256" r="13" fill="#0b0c0f"/>
+            <circle cx="256" cy="256" r="37" fill="#fcfcfe"/>
+            <circle cx="256" cy="256" r="15" fill="#121316"/>
           </svg>
         </div>
         <div class="brand-copy">

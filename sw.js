@@ -1,11 +1,11 @@
-const CACHE_NAME = 'ekte-musikk-v2';
+const CACHE_NAME = 'ekte-musikk-v3';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.svg',
-  './icon-192.png',
-  './apple-touch-icon.png'
+  './manifest.json?v=3',
+  './icon.svg?v=3',
+  './icon-192.png?v=3',
+  './apple-touch-icon.png?v=3'
 ];
 
 self.addEventListener('install', (e) => {
